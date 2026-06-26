@@ -1,15 +1,45 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { Stack, useRouter, useSegments } from "expo-router";
+import { useEffect } from "react";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+function RouteGuard() {
+  const router = useRouter();
+  const { user, isLoading } = useAuth();
+  const segments = useSegments();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    if (isLoading) return;
+
+    const inAuthGroup = segments[0] === "(auth)";
+    const authScreen = segments[1];
+    const inTabsGroup = segments[0] === "(tabs)";
+
+    if (!user) {
+      if (!inAuthGroup || authScreen === "onboarding") {
+        router.replace("/(auth)/login");
+      }
+    } else if (!user.onboardingCompleted) {
+      if (!inAuthGroup || authScreen !== "onboarding") {
+        router.replace("/(auth)/onboarding");
+      }
+    } else {
+      if (!inTabsGroup) {
+        router.replace("/(tabs)");
+      }
+    }
+  }, [user, isLoading, segments, router]);
+
+  return null;
+}
+
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AuthProvider>
+      <RouteGuard />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="(auth)" />
+      </Stack>
+    </AuthProvider>
   );
 }
