@@ -10,23 +10,10 @@ function RouteGuard() {
   useEffect(() => {
     if (isLoading) return;
 
-    const inAuthGroup = segments[0] === "(auth)";
-    const authScreen = segments[1];
     const inTabsGroup = segments[0] === "(tabs)";
 
-    if (!user) {
-      // disabled for dev - uncomment to enforce auth:
-      // if (!inAuthGroup || authScreen === "onboarding") {
-      //   router.replace("/(auth)/login");
-      // }
-    } else if (!user.onboardingCompleted) {
-      if (!inAuthGroup || authScreen !== "onboarding") {
-        router.replace("/(auth)/onboarding");
-      }
-    } else {
-      if (!inTabsGroup) {
-        router.replace("/(tabs)");
-      }
+    if (user && !inTabsGroup) {
+      router.replace("/(tabs)");
     }
   }, [user, isLoading, segments, router]);
 

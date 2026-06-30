@@ -19,7 +19,7 @@ export default function ScrollableTabBar({
 }: BottomTabBarProps) {
   const { width: screenWidth } = useWindowDimensions();
   const tabWidth = screenWidth / 4;
-  const mainRoutes = state.routes.filter((r) => r.name !== "profile");
+  const mainRoutes = state.routes;
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
@@ -48,7 +48,7 @@ export default function ScrollableTabBar({
                   source={tabIcons[route.name]}
                   style={[
                     styles.icon,
-                    { tintColor: isFocused ? "#208AEF" : "#8E8E93" },
+                    { tintColor: isFocused ? "#FF46A3" : "#8E8E93" },
                   ]}
                   resizeMode="contain"
                 />
@@ -63,7 +63,6 @@ export default function ScrollableTabBar({
               >
                 {config.label}
               </Text>
-              {isFocused && <View style={styles.indicator} />}
             </Pressable>
           );
         })}
@@ -94,7 +93,7 @@ const styles = StyleSheet.create({
     color: "#8E8E93",
   },
   labelActive: {
-    color: "#208AEF",
+    color: "#FF46A3",
     fontWeight: "600",
   },
   iconWrapper: {
@@ -124,14 +123,5 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 11,
     fontWeight: "700",
-  },
-  indicator: {
-    position: "absolute",
-    bottom: -2,
-    left: "25%",
-    right: "25%",
-    height: 3,
-    backgroundColor: "#208AEF",
-    borderRadius: 1.5,
   },
 });
