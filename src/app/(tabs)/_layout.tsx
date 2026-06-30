@@ -12,6 +12,8 @@ export default function TabsLayout() {
       <Tabs.Screen name="(chats)" />
       <Tabs.Screen name="(tickets)" />
       <Tabs.Screen name="(lost_and_found)" />
+      <Tabs.Screen name="(staff)" />
+      <Tabs.Screen name="(settings)" />
       <Tabs.Screen name="profile" />
     </Tabs>
   );

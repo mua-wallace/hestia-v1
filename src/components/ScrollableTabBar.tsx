@@ -1,4 +1,4 @@
-import { View, Pressable, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Pressable, Text, StyleSheet, ScrollView, useWindowDimensions } from "react-native";
 import { SymbolView, type SFSymbol } from "expo-symbols";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 
@@ -8,6 +8,8 @@ const TAB_CONFIG: Record<string, { icon: SFSymbol; label: string }> = {
   "(chats)": { icon: "message", label: "Chats" },
   "(tickets)": { icon: "ticket", label: "Tickets" },
   "(lost_and_found)": { icon: "magnifyingglass", label: "Lost & Found" },
+  "(staff)": { icon: "person.2", label: "Staff" },
+  "(settings)": { icon: "gearshape", label: "Settings" },
 };
 
 export default function ScrollableTabBar({
@@ -15,6 +17,8 @@ export default function ScrollableTabBar({
   navigation,
   insets,
 }: BottomTabBarProps) {
+  const { width: screenWidth } = useWindowDimensions();
+  const tabWidth = screenWidth / 4;
   const mainRoutes = state.routes.filter((r) => r.name !== "profile");
 
   return (
@@ -22,6 +26,8 @@ export default function ScrollableTabBar({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        snapToInterval={screenWidth}
+        decelerationRate="fast"
         contentContainerStyle={styles.scrollContent}
       >
         {mainRoutes.map((route) => {
@@ -35,14 +41,21 @@ export default function ScrollableTabBar({
             <Pressable
               key={route.key}
               onPress={() => navigation.navigate(route.name)}
-              style={[styles.tab, isFocused && styles.tabActive]}
+              style={[styles.tab, { width: tabWidth }, isFocused && styles.tabActive]}
             >
-              <SymbolView
-                name={config.icon}
-                size={22}
-                tintColor={isFocused ? "#208AEF" : "#8E8E93"}
-                weight="medium"
-              />
+              <View style={styles.iconWrapper}>
+                <SymbolView
+                  name={config.icon}
+                  size={22}
+                  tintColor={isFocused ? "#208AEF" : "#8E8E93"}
+                  weight="medium"
+                />
+                {route.name === "(chats)" && (
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>3</Text>
+                  </View>
+                )}
+              </View>
               <Text
                 style={[styles.label, isFocused && styles.labelActive]}
               >
@@ -65,12 +78,10 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexDirection: "row",
-    paddingHorizontal: 4,
     paddingTop: 8,
   },
   tab: {
     alignItems: "center",
-    paddingHorizontal: 14,
     paddingVertical: 4,
     gap: 4,
     position: "relative",
@@ -83,6 +94,26 @@ const styles = StyleSheet.create({
   labelActive: {
     color: "#208AEF",
     fontWeight: "600",
+  },
+  iconWrapper: {
+    position: "relative",
+  },
+  badge: {
+    position: "absolute",
+    top: -6,
+    right: -10,
+    backgroundColor: "#FF3B30",
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 4,
+  },
+  badgeText: {
+    color: "#FFFFFF",
+    fontSize: 11,
+    fontWeight: "700",
   },
   indicator: {
     position: "absolute",

@@ -15,9 +15,10 @@ function RouteGuard() {
     const inTabsGroup = segments[0] === "(tabs)";
 
     if (!user) {
-      if (!inAuthGroup || authScreen === "onboarding") {
-        router.replace("/(auth)/login");
-      }
+      // disabled for dev - uncomment to enforce auth:
+      // if (!inAuthGroup || authScreen === "onboarding") {
+      //   router.replace("/(auth)/login");
+      // }
     } else if (!user.onboardingCompleted) {
       if (!inAuthGroup || authScreen !== "onboarding") {
         router.replace("/(auth)/onboarding");
