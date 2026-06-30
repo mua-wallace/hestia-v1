@@ -1,15 +1,15 @@
-import { View, Pressable, Text, StyleSheet, ScrollView, useWindowDimensions } from "react-native";
-import { SymbolView, type SFSymbol } from "expo-symbols";
+import { View, Pressable, Text, StyleSheet, ScrollView, useWindowDimensions, Image } from "react-native";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
+import { tabIcons } from "../constants/images";
 
-const TAB_CONFIG: Record<string, { icon: SFSymbol; label: string }> = {
-  "(home)": { icon: "house", label: "Home" },
-  "(rooms)": { icon: "door.left.hand.open", label: "Rooms" },
-  "(chats)": { icon: "message", label: "Chats" },
-  "(tickets)": { icon: "ticket", label: "Tickets" },
-  "(lost_and_found)": { icon: "magnifyingglass", label: "Lost & Found" },
-  "(staff)": { icon: "person.2", label: "Staff" },
-  "(settings)": { icon: "gearshape", label: "Settings" },
+const TAB_CONFIG: Record<string, { label: string }> = {
+  "(home)": { label: "Home" },
+  "(rooms)": { label: "Rooms" },
+  "(chats)": { label: "Chats" },
+  "(tickets)": { label: "Tickets" },
+  "(lost_and_found)": { label: "Lost & Found" },
+  "(staff)": { label: "Staff" },
+  "(settings)": { label: "Settings" },
 };
 
 export default function ScrollableTabBar({
@@ -44,11 +44,13 @@ export default function ScrollableTabBar({
               style={[styles.tab, { width: tabWidth }, isFocused && styles.tabActive]}
             >
               <View style={styles.iconWrapper}>
-                <SymbolView
-                  name={config.icon}
-                  size={22}
-                  tintColor={isFocused ? "#208AEF" : "#8E8E93"}
-                  weight="medium"
+                <Image
+                  source={tabIcons[route.name]}
+                  style={[
+                    styles.icon,
+                    { tintColor: isFocused ? "#208AEF" : "#8E8E93" },
+                  ]}
+                  resizeMode="contain"
                 />
                 {route.name === "(chats)" && (
                   <View style={styles.badge}>
@@ -97,6 +99,14 @@ const styles = StyleSheet.create({
   },
   iconWrapper: {
     position: "relative",
+    width: 24,
+    height: 24,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  icon: {
+    width: 24,
+    height: 24,
   },
   badge: {
     position: "absolute",

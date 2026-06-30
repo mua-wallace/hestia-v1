@@ -26,10 +26,6 @@ export const usePosts = () => {
   const [isLoading, setIsLoading] = useState(true);
   const { user } = useAuth();
 
-  useEffect(() => {
-    loadPosts();
-  }, []);
-
   const loadPosts = async () => {
     if (!user) return;
 
@@ -68,6 +64,48 @@ export const usePosts = () => {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    const init = async () => {
+      if (!user) return;
+
+      setIsLoading(true);
+      try {
+        const { data: postsData, error: postsError } = await supabase
+          .from("posts")
+          .select(
+            `
+            *,
+            profiles(id, name, username, profile_image_url)`,
+          )
+          .eq("is_active", true)
+          .gt("expires_at", new Date().toISOString())
+          .order("created_at", { ascending: false });
+
+        if (postsError) {
+          console.error("Error loading posts:", postsError);
+          throw postsError;
+        }
+
+        if (!postsData || postsData.length === 0) {
+          setPosts([]);
+          return;
+        }
+
+        const postsWithProfiles = postsData.map((post) => ({
+          ...post,
+          profiles: post.profiles || null,
+        }));
+
+        setPosts(postsWithProfiles);
+      } catch (error) {
+        console.error("Error in loadPosts:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    init();
+  }, []);
 
   const createPost = async (imageUri: string, description?: string) => {
     if (!user) {
