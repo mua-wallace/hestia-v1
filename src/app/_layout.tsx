@@ -10,10 +10,15 @@ function RouteGuard() {
   useEffect(() => {
     if (isLoading) return;
 
+    const inAuthGroup = segments[0] === "(auth)";
     const inTabsGroup = segments[0] === "(tabs)";
 
     if (user && !inTabsGroup) {
       router.replace("/(tabs)");
+    }
+
+    if (!user && !inAuthGroup) {
+      router.replace("/(auth)/login");
     }
   }, [user, isLoading, segments, router]);
 
