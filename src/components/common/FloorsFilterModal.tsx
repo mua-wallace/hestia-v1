@@ -56,7 +56,7 @@ export default function FloorsFilterModal({
         <BlurView
           intensity={40}
           tint="light"
-          experimentalBlurMethod="dimezisBlurView"
+          blurMethod="dimezisBlurView"
           style={StyleSheet.absoluteFill}
         />
 

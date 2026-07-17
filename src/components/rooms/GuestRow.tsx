@@ -1,7 +1,9 @@
-import { View, Text } from "react-native";
+import { useRef, type ComponentRef } from "react";
+import { View, Text, Pressable } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import Avatar from "@/components/common/Avatar";
 import { GUEST_DIRECTION } from "@/constants/guestDirection";
+import { useGuestPreviewStore } from "@/store/useGuestPreviewStore";
 import type { Guest } from "@/types/rooms";
 
 interface GuestRowProps {
@@ -10,11 +12,27 @@ interface GuestRowProps {
 
 export default function GuestRow({ guest }: GuestRowProps) {
   const badge = GUEST_DIRECTION[guest.direction];
+  const openPreview = useGuestPreviewStore((state) => state.open);
+  const avatarRef = useRef<ComponentRef<typeof Pressable>>(null);
+
+  /** Measure the avatar so the preview can open beside it. */
+  const handlePress = () => {
+    if (!guest.avatar) return;
+    const image = guest.avatar;
+    avatarRef.current?.measureInWindow((x, y, width, height) =>
+      openPreview(image, { x, y, width, height }, guest.name),
+    );
+  };
 
   return (
     <View className="flex-row items-center gap-3 py-2">
-      {/* Avatar with an arrival/departure badge */}
-      <View className="relative">
+      {/* Tap the avatar to preview the guest photo (only when there is one) */}
+      <Pressable
+        ref={avatarRef}
+        className="relative"
+        disabled={!guest.avatar}
+        onPress={handlePress}
+      >
         <Avatar image={guest.avatar} name={guest.name} size={46} />
         <View
           className="absolute -bottom-1 -left-1 w-5.5 h-5.5 rounded-full items-center justify-center border-2 border-white"
@@ -22,7 +40,7 @@ export default function GuestRow({ guest }: GuestRowProps) {
         >
           <MaterialCommunityIcons name={badge.icon} size={12} color="#FFFFFF" />
         </View>
-      </View>
+      </Pressable>
 
       <View className="flex-1">
         <View className="flex-row items-baseline gap-1.5">

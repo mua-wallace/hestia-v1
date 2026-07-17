@@ -17,6 +17,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g1",
+        avatar: "https://randomuser.me/api/portraits/men/32.jpg",
         name: "Mr Mohamed. B",
         code: "11",
         dates: "07/10-15/10",
@@ -26,6 +27,7 @@ export const SAMPLE_ROOMS: Room[] = [
       },
       {
         id: "g2",
+        avatar: "https://randomuser.me/api/portraits/men/45.jpg",
         name: "Mr Felix. K",
         code: "22",
         dates: "07/10-15/10",
@@ -51,6 +53,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g3",
+        avatar: "https://randomuser.me/api/portraits/women/44.jpg",
         name: "Mrs Ashly Smith",
         code: "",
         dates: "07/10-15/10",
@@ -76,6 +79,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g4",
+        avatar: "https://randomuser.me/api/portraits/men/12.jpg",
         name: "Mr Mohamed. B",
         code: "11",
         dates: "07/10-15/10",
@@ -100,6 +104,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g5",
+        avatar: "https://randomuser.me/api/portraits/men/76.jpg",
         name: "Mr Mohamed. B",
         code: "",
         dates: "07/10-15/10",
@@ -124,6 +129,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g6",
+        avatar: "https://randomuser.me/api/portraits/men/33.jpg",
         name: "Mr Mohamed. B",
         code: "",
         dates: "07/10-15/10",
@@ -148,6 +154,7 @@ export const SAMPLE_ROOMS: Room[] = [
     guests: [
       {
         id: "g7",
+        avatar: "https://randomuser.me/api/portraits/men/54.jpg",
         name: "Mr Mohamed. B",
         code: "",
         dates: "07/10-15/10",

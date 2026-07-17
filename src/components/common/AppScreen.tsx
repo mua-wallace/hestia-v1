@@ -5,6 +5,7 @@ import AppHeader from "./AppHeader";
 import TitleHeader from "./TitleHeader";
 import SearchBar from "./SearchBar";
 import FloorsFilterModal from "./FloorsFilterModal";
+import GuestImagePreview from "@/components/rooms/GuestImagePreview";
 import type { Floor, User } from "@/types/dashboard";
 
 interface AppScreenProps {
@@ -118,6 +119,9 @@ export default function AppScreen({
           topOffset={headerBottom}
         />
       )}
+
+      {/* Guest photo preview blurs everything below the header */}
+      <GuestImagePreview topOffset={headerBottom} />
     </SafeAreaView>
   );
 }
