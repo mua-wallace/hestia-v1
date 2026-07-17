@@ -1,10 +1,10 @@
 import { supabase } from "@/lib/supabase/client";
 import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
+    createContext,
+    ReactNode,
+    useContext,
+    useEffect,
+    useState,
 } from "react";
 
 export interface User {
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       const authUser = await supabase.auth.getUser();
       if (!authUser.data.user) {
-        console.error("No auth user found");
+        console.error("uth user found");
         return null;
       }
 

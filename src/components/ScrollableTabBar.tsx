@@ -3,13 +3,13 @@ import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { tabIcons } from "../constants/images";
 
 const TAB_CONFIG: Record<string, { label: string }> = {
-  "(home)": { label: "Home" },
-  "(rooms)": { label: "Rooms" },
-  "(chats)": { label: "Chats" },
-  "(tickets)": { label: "Tickets" },
-  "(lost_and_found)": { label: "Lost & Found" },
-  "(staff)": { label: "Staff" },
-  "(settings)": { label: "Settings" },
+  index: { label: "Home" },
+  rooms: { label: "Rooms" },
+  chats: { label: "Chats" },
+  tickets: { label: "Tickets" },
+  lost_and_found: { label: "Lost & Found" },
+  staff: { label: "Staff" },
+  settings: { label: "Settings" },
 };
 
 export default function ScrollableTabBar({
@@ -52,7 +52,7 @@ export default function ScrollableTabBar({
                   ]}
                   resizeMode="contain"
                 />
-                {route.name === "(chats)" && (
+                {route.name === "chats" && (
                   <View style={styles.badge}>
                     <Text style={styles.badgeText}>3</Text>
                   </View>

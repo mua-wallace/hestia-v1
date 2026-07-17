@@ -1,0 +1,23 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/* Tell Tailwind where to scan for class names in React Native source */
+@source "./app/**/*.{ts,tsx}";
+@source "./components/**/*.{ts,tsx}";
+
+/* ── Hestia design tokens (from the login design) ──────────────────── */
+@theme {
+  --color-background: #f2f4f8;
+  --color-brand: #5e78a6;
+  --color-heading: #56709d;
+  --color-accent: #f04f9a;
+  --color-ink: #333333;
+  --color-label: #6b7280;
+  --color-line: #d8dce4;
+  --color-divider: #e0e3e8;
+  --color-support: #e8ebf0;
+  --color-placeholder: #b0b4bc;
+}
